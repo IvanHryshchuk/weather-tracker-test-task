@@ -1,3 +1,5 @@
+import { WeatherThemeType } from '../core/types';
+
 export interface Theme {
     background: string;
     card: string;
@@ -34,9 +36,9 @@ export const NightTheme: Theme = {
     error: '#F87171',
 };
 
-export const getThemeForServiceAndWeather = (serviceId: string, isDay: boolean = true): Theme => {
-    if (serviceId === 'mock') {
-        return PurpleTheme; // Mock service always uses purple for distinct visual toggle testing
+export const getThemeForWeather = (themeType: WeatherThemeType, isDay: boolean = true): Theme => {
+    if (themeType === 'mock-purple') {
+        return PurpleTheme; // Mock service always uses purple
     }
     // Real service adapts to day/night
     return isDay ? BlueTheme : NightTheme;

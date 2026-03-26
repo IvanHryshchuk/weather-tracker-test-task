@@ -2,13 +2,16 @@ import React from 'react';
 import { View, Text, StyleSheet, ActivityIndicator } from 'react-native';
 import { useWeatherStore } from '../store/useWeatherStore';
 import { Theme } from '../theme/theme';
+import { getWeatherIcon } from '../utils/weatherIcons';
+import { getService } from '../services/WeatherServiceRegistry';
 
 interface Props {
     theme: Theme;
 }
 
 export const WeatherDisplay: React.FC<Props> = ({ theme }) => {
-    const { weatherData, isLoading, error } = useWeatherStore();
+    const { weatherData, isLoading, error, selectedServiceId } = useWeatherStore();
+    const serviceName = getService(selectedServiceId).name;
 
     if (isLoading) {
         return (
@@ -33,7 +36,11 @@ export const WeatherDisplay: React.FC<Props> = ({ theme }) => {
 
     return (
         <View style={[styles.card, { backgroundColor: theme.card, borderColor: theme.accent }]}>
+            <View style={[styles.badge, { backgroundColor: theme.background }]}>
+                <Text style={[styles.badgeText, { color: theme.accent }]}>{serviceName}</Text>
+            </View>
             <Text style={[styles.location, { color: theme.text }]}>{weatherData.locationName}</Text>
+            <Text style={styles.icon}>{getWeatherIcon(weatherData.condition)}</Text>
             <Text style={[styles.temperature, { color: theme.accent }]}>
                 {weatherData.temperature}°C
             </Text>
@@ -80,5 +87,23 @@ const styles = StyleSheet.create({
         fontSize: 16,
         textAlign: 'center',
         fontWeight: 'bold',
+    },
+    icon: {
+        fontSize: 64,
+        marginBottom: 8,
+    },
+    badge: {
+        position: 'absolute',
+        top: -12,
+        right: 16,
+        paddingHorizontal: 8,
+        paddingVertical: 2,
+        borderRadius: 8,
+        borderWidth: 1,
+    },
+    badgeText: {
+        fontSize: 10,
+        fontWeight: 'bold',
+        textTransform: 'uppercase',
     }
 });

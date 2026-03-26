@@ -1,9 +1,10 @@
 import axios from 'axios';
-import { IWeatherService, WeatherData } from '../core/types';
+import { IWeatherService, WeatherData, WeatherThemeType } from '../core/types';
 
 export class OpenMeteoService implements IWeatherService {
     id = 'open-meteo';
     name = 'Open-Meteo API';
+    themeType: WeatherThemeType = 'day-night';
 
     async getWeather(location: string): Promise<WeatherData> {
         // 1. Geocoding

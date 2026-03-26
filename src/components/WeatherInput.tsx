@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { View, TextInput, Button, Text, StyleSheet } from 'react-native';
 import { useWeatherStore } from '../store/useWeatherStore';
 import { validateLocation } from '../utils/validation';
@@ -22,6 +22,17 @@ export const WeatherInput: React.FC<Props> = ({ theme }) => {
         setErrorStr(null);
         setLocation(inputValue);
     };
+
+    useEffect(() => {
+        const debouncedUpdate = setTimeout(() => {
+            const validationError = validateLocation(inputValue);
+            if (inputValue.trim() && !validationError) {
+                setLocation(inputValue);
+            }
+        }, 1000);
+
+        return () => clearTimeout(debouncedUpdate);
+    }, [inputValue, setLocation]);
 
     return (
         <View style={styles.container}>

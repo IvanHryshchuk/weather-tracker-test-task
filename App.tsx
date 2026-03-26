@@ -5,13 +5,15 @@ import { WeatherInput } from './src/components/WeatherInput';
 import { ServiceToggle } from './src/components/ServiceToggle';
 import { WeatherDisplay } from './src/components/WeatherDisplay';
 import { useWeatherStore } from './src/store/useWeatherStore';
-import { getThemeForServiceAndWeather } from './src/theme/theme';
+import { getThemeForWeather } from './src/theme/theme';
+import { getService } from './src/services/WeatherServiceRegistry';
 
 export default function App() {
   const { selectedServiceId, weatherData } = useWeatherStore();
+  const service = getService(selectedServiceId);
 
-  const theme = getThemeForServiceAndWeather(
-    selectedServiceId,
+  const theme = getThemeForWeather(
+    service.themeType,
     weatherData ? weatherData.isDay : true
   );
 

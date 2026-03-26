@@ -1,8 +1,9 @@
-import { IWeatherService, WeatherData } from '../core/types';
+import { IWeatherService, WeatherData, WeatherThemeType } from '../core/types';
 
 export class MockWeatherService implements IWeatherService {
     id = 'mock';
     name = 'Mock Service';
+    themeType: WeatherThemeType = 'mock-purple';
 
     async getWeather(location: string): Promise<WeatherData> {
         await new Promise((resolve) => setTimeout(resolve, 800));

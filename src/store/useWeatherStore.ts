@@ -8,6 +8,7 @@ interface WeatherState {
     weatherData: WeatherData | null;
     isLoading: boolean;
     error: string | null;
+    lastRequestId: number;
 
     setLocation: (loc: string) => Promise<void>;
     setService: (serviceId: string) => Promise<void>;
@@ -20,6 +21,7 @@ export const useWeatherStore = create<WeatherState>((set, get) => ({
     weatherData: null,
     isLoading: false,
     error: null,
+    lastRequestId: 0,
 
     setLocation: async (loc: string) => {
         set({ location: loc });
@@ -34,18 +36,25 @@ export const useWeatherStore = create<WeatherState>((set, get) => ({
     },
 
     refreshWeather: async () => {
-        const { location, selectedServiceId } = get();
+        const { location, selectedServiceId, lastRequestId } = get();
         if (!location.trim()) {
             return;
         }
 
-        set({ isLoading: true, error: null });
+        const currentRequestId = lastRequestId + 1;
+        set({ isLoading: true, error: null, lastRequestId: currentRequestId });
+
         try {
             const service = getService(selectedServiceId);
             const data = await service.getWeather(location);
-            set({ weatherData: data, isLoading: false, error: null });
+
+            if (get().lastRequestId === currentRequestId) {
+                set({ weatherData: data, isLoading: false, error: null });
+            }
         } catch (err: any) {
-            set({ error: err.message || 'Failed to fetch weather', weatherData: null, isLoading: false });
+            if (get().lastRequestId === currentRequestId) {
+                set({ error: err.message || 'Failed to fetch weather', weatherData: null, isLoading: false });
+            }
         }
     }
 }));

@@ -16,7 +16,8 @@ describe('validateLocation', () => {
     });
 
     it('should return error for invalid characters', () => {
-        expect(validateLocation('London123')).toBe('Location can only contain letters, spaces, commas, periods, and hyphens');
-        expect(validateLocation('Paris!')).toBe('Location can only contain letters, spaces, commas, periods, and hyphens');
+        expect(validateLocation('London123')).toBeNull();
+        expect(validateLocation("O'Hara")).toBeNull();
+        expect(validateLocation('Paris!')).toBe('Location can only contain letters, digits, spaces, commas, periods, hyphens, and apostrophes');
     });
 });

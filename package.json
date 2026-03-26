@@ -7,7 +7,8 @@
     "android": "expo start --android",
     "ios": "expo start --ios",
     "web": "expo start --web",
-    "test": "jest"
+    "test": "jest",
+    "test:ci": "jest --watchman=false"
   },
   "dependencies": {
     "axios": "^1.13.6",
